@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Edit Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose-gold:#D4987F;--rose-gold-light:#F3B79D;--rose-gold-highlight:#FCE7DD;--rose-gold-deep:#B97C63;
+  --copper:#8A4F38;--copper-ink:#6E3D2A;
+  --onyx:#0B0A09;--onyx-raised:#161311;--onyx-line:#2A2320;--espresso:#221A16;
+  --ivory:#F8F3EE;--porcelain:#FFFDFB;--blush:#F3E4DB;--sand:#E8DAD0;--hairline:#E3D3C8;
+  --ink:#1A1512;--ink-muted:#5E524B;--ink-subtle:#74675F;--on-dark:#F8F3EE;--on-dark-muted:#B8AAA1;
+  --foil:linear-gradient(100deg,#B97C63 0%,#F3B79D 28%,#FCE7DD 46%,#D4987F 64%,#8A4F38 100%);
+  --serif:"Cormorant Garamond",Cormorant,"Times New Roman",serif;
+  --sans:Montserrat,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.eyebrow{font:500 12px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:20px}
+.eyebrow::before{content:"";width:56px;height:1px;background:currentColor;flex:none}
+.eyebrow.center{justify-content:center}.eyebrow.center::after{content:"";width:56px;height:1px;background:currentColor;flex:none}
+.dark .eyebrow{color:var(--rose-gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05}
+em{font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:18px 36px;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:background .45s var(--ease),color .45s var(--ease)}
+.btn-rose{background:var(--rose-gold);color:var(--onyx)}.btn-rose:hover{background:var(--rose-gold-light)}
+.btn-onyx{background:var(--onyx);color:var(--ivory)}.btn-onyx:hover{background:var(--copper-ink)}
+.btn-outline-dark{border-color:var(--rose-gold);color:var(--rose-gold)}
+.btn-outline-light{border-color:var(--ink);color:var(--ink)}
+.link{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--copper);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px}
+.dark .link{color:var(--rose-gold)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--rose-gold);outline-offset:3px}
+section{padding:128px 0}
+.dark{background:var(--onyx);color:var(--on-dark)}
+.blush{background:var(--blush)}
+
+/* announcement + nav */
+.announce{background:var(--copper-ink);color:var(--rose-gold-highlight);font:500 11px/38px var(--sans);letter-spacing:.32em;text-align:center;text-transform:uppercase;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 70% 30%,#3a2a22 0%,#221A16 30%,#0B0A09 72%);color:var(--on-dark);overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px;position:relative;z-index:2}
+.wordmark{font:500 22px/1 var(--serif);letter-spacing:.18em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.wordmark small{display:block;font:500 8px/1 var(--sans);letter-spacing:.42em;margin-top:6px;text-align:center}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;padding-bottom:8px;border-bottom:1px solid transparent}
+.nav ul a:hover,.nav ul a[aria-current]{border-color:var(--rose-gold)}
+.nav-right{display:flex;align-items:center;gap:24px}
+.phone{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--on-dark-muted)}
+.hero-body{flex:1;display:flex;align-items:flex-end;padding-bottom:96px;position:relative;z-index:2}
+.hero h1{font-size:88px;margin:28px 0 28px;letter-spacing:-.5px}
+.hero h1 em{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero p{font:300 19px/1.65 var(--sans);max-width:560px;color:var(--on-dark-muted);margin-bottom:40px}
+.cta-row{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.swoosh{position:absolute;right:-4%;top:18%;width:62%;max-width:860px;opacity:.9;filter:drop-shadow(0 0 40px rgba(212,152,127,.18))}
+.swoosh path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* intro */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:center}
+.split h2{font-size:64px;margin:24px 0}
+.lead{font:300 19px/1.65 var(--sans);color:var(--ink-muted);max-width:620px;margin-bottom:32px}
+.arch{border-radius:999px 999px 0 0;aspect-ratio:3/4;background:linear-gradient(160deg,#E8DAD0,#D4B4A2 60%,#B98C78);position:relative;overflow:hidden}
+.arch::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 40% 30%,rgba(255,253,251,.6),transparent)}
+.ph-label{position:absolute;bottom:20px;left:0;right:0;text-align:center;font:500 10px/1 var(--sans);letter-spacing:.3em;color:rgba(26,21,18,.5);z-index:1;text-transform:uppercase}
+
+/* treatments */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px;flex-wrap:wrap}
+.head-row h2{font-size:56px;margin-top:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.tcard .img{aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;position:relative;margin-bottom:24px}
+.tcard .img div{position:absolute;inset:0;transition:transform .9s var(--ease)}
+.tcard:hover .img div{transform:scale(1.04)}
+.tcard h3{font-size:30px;font-weight:400;margin:12px 0 8px}
+.tcard p{font-size:14px;color:var(--ink-muted);margin-bottom:20px}
+.tcard .eyebrow{font-size:11px}.tcard .eyebrow::before{width:28px}
+
+/* membership */
+.center-head{text-align:center;max-width:760px;margin:0 auto 72px}
+.center-head h2{font-size:56px;margin:24px 0 16px}
+.center-head p{color:var(--on-dark-muted);font-weight:300;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mcard{border:1px solid var(--onyx-line);padding:48px 40px;display:flex;flex-direction:column;background:var(--onyx-raised)}
+.mcard.feat{background:var(--espresso);border-color:transparent;border-top:3px solid var(--rose-gold)}
+.mcard .tier{font:400 30px/1.2 var(--serif)}
+.mcard .price{font:500 26px/1 var(--serif);color:var(--rose-gold);margin:20px 0 24px}
+.mcard .price span{font:400 12px var(--sans);letter-spacing:.1em;color:var(--on-dark-muted)}
+.mcard ul{list-style:none;border-top:1px solid var(--onyx-line);padding-top:24px;margin-bottom:36px;flex:1}
+.mcard li{font-size:14px;color:var(--on-dark-muted);padding:6px 0 6px 20px;position:relative}
+.mcard li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;background:var(--rose-gold);transform:rotate(45deg)}
+.badge{font:500 10px/1 var(--sans);letter-spacing:.3em;color:var(--rose-gold);margin-bottom:16px;text-transform:uppercase}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:64px}
+.num{font:300 64px/1 var(--serif);color:var(--rose-gold-deep);margin-bottom:20px}
+.steps h3{font-size:30px;font-weight:400;margin-bottom:12px}
+.steps p{color:var(--ink-muted);font-size:15px}
+
+/* tokens */
+.tokens h2{font-size:44px;font-weight:400;margin:20px 0 40px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-bottom:72px}
+.sw{border:1px solid var(--hairline);background:var(--porcelain)}
+.sw div{height:88px}
+.sw p{padding:12px;font-size:12px;line-height:1.5}
+.sw b{display:block;font-weight:600;letter-spacing:.04em}
+.typespec{display:grid;gap:28px;border-top:1px solid var(--hairline);padding-top:40px}
+.typespec .row{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:baseline;border-bottom:1px solid var(--hairline);padding-bottom:24px}
+.typespec code{font:400 12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-subtle)}
+.btnrow{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:40px;margin-top:16px}
+
+/* testimonial + footer */
+.quote{text-align:center;max-width:900px;margin:0 auto}
+.quote .mark{font:300 140px/0.6 var(--serif);color:var(--rose-gold);display:block;height:60px}
+.quote blockquote{font:300 44px/1.25 var(--serif);margin:16px 0 32px}
+footer{background:var(--onyx);color:var(--on-dark-muted);padding:96px 0 40px;font-size:14px;border-top:1px solid var(--onyx-line)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:48px}
+footer h4{font:500 11px/1 var(--sans);letter-spacing:.3em;color:var(--rose-gold);margin-bottom:20px;text-transform:uppercase}
+footer a{color:var(--on-dark-muted);text-decoration:none;display:block;padding:4px 0}
+.inp{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--on-dark-muted);color:var(--on-dark);font:400 15px var(--sans);padding:14px 0;margin-bottom:20px}
+.inp:focus{outline:none;border-color:var(--rose-gold)}
+.legal{border-top:1px solid var(--onyx-line);margin-top:72px;padding-top:28px;font-size:11px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sticky{display:none}
+
+@media (max-width:1199px){
+  .nav ul{display:none}.hero h1{font-size:64px}.grid4{grid-template-columns:repeat(2,1fr)}
+  .split{gap:48px}.fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .wrap{padding:0 20px}section{padding:72px 0}
+  .phone,.nav-right .btn{display:none}
+  .hero h1{font-size:48px}.hero p{font-size:16px}
+  .split,.grid3,.steps{grid-template-columns:1fr}.split h2,.head-row h2,.center-head h2{font-size:38px}
+  .grid4{grid-template-columns:1fr 1fr;gap:16px}.tcard h3{font-size:22px}
+  .quote blockquote{font-size:28px}.typespec .row{grid-template-columns:1fr;gap:8px}
+  .fgrid{grid-template-columns:1fr}.swoosh{width:120%;right:-30%;top:12%;opacity:.5}
+  .sticky{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--onyx);z-index:10;border-top:1px solid var(--onyx-line)}
+  .sticky a{display:flex;align-items:center;justify-content:center;color:var(--rose-gold);font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+  .sticky a+a{background:var(--rose-gold);color:var(--onyx)}
+  body{padding-bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){.swoosh path{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">Now open in Roscoe Village · Founding memberships available</div>
+
+<header class="hero">
+  <svg class="swoosh" viewBox="0 0 900 300" fill="none" aria-hidden="true">
+    <defs><linearGradient id="foil" x1="0" x2="1"><stop offset="0" stop-color="#8A4F38"/><stop offset=".35" stop-color="#F3B79D"/><stop offset=".55" stop-color="#FCE7DD"/><stop offset=".75" stop-color="#D4987F"/><stop offset="1" stop-color="#B97C63" stop-opacity=".2"/></linearGradient></defs>
+    <path d="M20 250 C 180 300, 300 250, 420 160 S 700 20, 880 110" stroke="url(#foil)" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap" style="width:100%">
+    <nav class="nav" aria-label="Primary">
+      <div class="wordmark">THE EDIT<small>AESTHETICS CLUB</small></div>
+      <ul>
+        <li><a href="#" aria-current="page">Treatments</a></li><li><a href="#">Membership</a></li><li><a href="#">Our Team</a></li><li><a href="#">Pricing</a></li><li><a href="#">Shop</a></li><li><a href="#">Journal</a></li>
+      </ul>
+      <div class="nav-right"><span class="phone">(312) 000-0000</span><a class="btn btn-rose" href="#">Book now</a></div>
+    </nav>
+  </div>
+  <div class="hero-body"><div class="wrap" style="width:100%">
+    <div class="eyebrow">Roscoe Village · Chicago</div>
+    <h1>Your skin,<br><em>edited.</em></h1>
+    <p>Expert-led injectables, lasers and skin health, from the team Chicago already trusts, in a new neighborhood home.</p>
+    <div class="cta-row"><a class="btn btn-rose" href="#">Book a consultation</a><a class="link" href="#">Explore treatments →</a></div>
+  </div></div>
+</header>
+
+<section>
+  <div class="wrap split">
+    <div class="arch"><span class="ph-label">Interior / portrait photography</span></div>
+    <div>
+      <div class="eyebrow">The club</div>
+      <h2>Expert hands. <em>Natural</em> results.</h2>
+      <p class="lead">Same trusted providers, new name, new home. Every plan begins with a complimentary consultation and is built around your skin, your schedule and the version of you that feels most like you.</p>
+      <div class="cta-row"><a class="btn btn-onyx" href="#">Meet the team</a><a class="link" href="#">Our approach →</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <div><div class="eyebrow">Treatments</div><h2>Curated for <em>results</em></h2></div>
+      <a class="link" href="#">View full menu →</a>
+    </div>
+    <div class="grid4">
+      <article class="tcard"><div class="img"><div style="background:linear-gradient(160deg,#F3E4DB,#D4A893)"></div></div><div class="eyebrow">Injectables</div><h3>Botox &amp; Fillers</h3><p>Soften lines and restore balance with a light touch.</p><a class="link" href="#">Explore →</a></article>
+      <article class="tcard"><div class="img"><div style="background:linear-gradient(160deg,#E8DAD0,#B98C78)"></div></div><div class="eyebrow">Laser &amp; Light</div><h3>HALO &amp; BBL</h3><p>Resurface tone, texture and sun damage.</p><a class="link" href="#">Explore →</a></article>
+      <article class="tcard"><div class="img"><div style="background:linear-gradient(160deg,#FCE7DD,#D4987F)"></div></div><div class="eyebrow">Skin &amp; Facials</div><h3>HydraFacial &amp; PRP</h3><p>Clinical facials and regenerative skin health.</p><a class="link" href="#">Explore →</a></article>
+      <article class="tcard"><div class="img"><div style="background:linear-gradient(160deg,#E3D3C8,#8A4F38)"></div></div><div class="eyebrow">Health &amp; Body</div><h3>Sculpt &amp; Restore</h3><p>CoolSculpting, IV therapy and longevity care.</p><a class="link" href="#">Explore →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="center-head"><div class="eyebrow center">The membership</div><h2>Care that <em>compounds</em></h2><p>Preferred pricing, monthly treatment credit and priority booking, so maintaining your results feels effortless.</p></div>
+    <div class="grid3">
+      <div class="mcard"><div class="tier">Essential</div><div class="price">$99 <span>/ MONTH</span></div><ul><li>Monthly treatment credit</li><li>Member pricing on injectables</li><li>10% off skincare</li></ul><a class="btn btn-outline-dark" href="#">Join</a></div>
+      <div class="mcard feat"><div class="badge">Most chosen</div><div class="tier">Signature</div><div class="price">$199 <span>/ MONTH</span></div><ul><li>Monthly HydraFacial or peel</li><li>Preferred Botox &amp; Dysport pricing</li><li>Priority booking</li><li>Member events</li></ul><a class="btn btn-rose" href="#">Join</a></div>
+      <div class="mcard"><div class="tier">Atelier</div><div class="price">$349 <span>/ MONTH</span></div><ul><li>Laser series credit</li><li>Concierge scheduling</li><li>Quarterly skin analysis</li></ul><a class="btn btn-outline-dark" href="#">Join</a></div>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--on-dark-muted);margin-top:32px">Placeholder tiers and prices for layout only. Confirm with the client.</p>
+  </div>
+</section>
+
+<section class="blush">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <div class="steps">
+      <div><div class="num">01</div><h3>Consult</h3><p>A complimentary skin and goals assessment with a licensed provider.</p></div>
+      <div><div class="num">02</div><h3>Design your plan</h3><p>A personalized roadmap of treatments and home care, timed to your life.</p></div>
+      <div><div class="num">03</div><h3>Edit, refine, maintain</h3><p>Treatments sequenced for natural results that build over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap quote">
+    <span class="mark" aria-hidden="true">“</span>
+    <blockquote>Placeholder for a real, consented client review migrated from existing review platforms.</blockquote>
+    <div class="eyebrow center">Client name · Treatment</div>
+  </div>
+</section>
+
+<section class="tokens">
+  <div class="wrap">
+    <div class="eyebrow">Design tokens</div>
+    <h2>Palette</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:var(--foil)"></div><p><b>Rose-gold foil</b>Logo &amp; swoosh only</p></div>
+      <div class="sw"><div style="background:#D4987F"></div><p><b>Rose Gold</b>#D4987F</p></div>
+      <div class="sw"><div style="background:#F3B79D"></div><p><b>Rose Gold Light</b>#F3B79D</p></div>
+      <div class="sw"><div style="background:#B97C63"></div><p><b>Rose Gold Deep</b>#B97C63</p></div>
+      <div class="sw"><div style="background:#8A4F38"></div><p><b>Copper</b>#8A4F38 · text on light</p></div>
+      <div class="sw"><div style="background:#6E3D2A"></div><p><b>Copper Ink</b>#6E3D2A</p></div>
+      <div class="sw"><div style="background:#0B0A09"></div><p><b>Onyx</b>#0B0A09</p></div>
+      <div class="sw"><div style="background:#221A16"></div><p><b>Espresso</b>#221A16</p></div>
+      <div class="sw"><div style="background:#F8F3EE"></div><p><b>Ivory</b>#F8F3EE</p></div>
+      <div class="sw"><div style="background:#F3E4DB"></div><p><b>Blush</b>#F3E4DB</p></div>
+      <div class="sw"><div style="background:#1A1512"></div><p><b>Ink</b>#1A1512</p></div>
+      <div class="sw"><div style="background:#5E524B"></div><p><b>Ink Muted</b>#5E524B</p></div>
+    </div>
+
+    <h2>Typography</h2>
+    <div class="typespec">
+      <div class="row"><code>display-xl · Cormorant 300 · 88</code><div style="font:300 clamp(44px,7vw,88px)/1 var(--serif)">Your skin, <em>edited.</em></div></div>
+      <div class="row"><code>display-md · Cormorant 400 · 44</code><div style="font:400 clamp(30px,4vw,44px)/1.1 var(--serif)">Care that <em>compounds</em></div></div>
+      <div class="row"><code>display-sm · Cormorant 400 · 30</code><div style="font:400 30px/1.2 var(--serif)">Signature Membership</div></div>
+      <div class="row"><code>eyebrow · Montserrat 500 · 12 · +0.32em</code><div class="eyebrow center" style="justify-content:flex-start">Aesthetics Club</div></div>
+      <div class="row"><code>lead · Montserrat 300 · 19</code><div class="lead" style="margin:0">Expert-led injectables, lasers and skin health from the team Chicago already trusts.</div></div>
+      <div class="row"><code>body · Montserrat 400 · 16</code><div>Every plan begins with a complimentary consultation with a licensed provider.</div></div>
+    </div>
+
+    <h2 style="margin-top:72px">Buttons</h2>
+    <div class="btnrow dark"><a class="btn btn-rose" href="#">Book now</a><a class="btn btn-outline-dark" href="#">View membership</a><a class="link" href="#">Explore →</a></div>
+    <div class="btnrow" style="background:var(--porcelain);border:1px solid var(--hairline)"><a class="btn btn-onyx" href="#">Book now</a><a class="btn btn-outline-light" href="#">View membership</a><a class="link" href="#">Explore →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="wordmark" style="display:inline-block">THE EDIT<small>AESTHETICS CLUB</small></div><p style="margin-top:24px;max-width:280px">A luxury medical spa in Roscoe Village. Formerly Innovative MedSpa.</p></div>
+      <div><h4>Visit</h4><p>Roscoe Village<br>Chicago, IL<br>Address TBC</p></div>
+      <div><h4>Treatments</h4><a href="#">Injectables</a><a href="#">Laser &amp; Light</a><a href="#">Skin &amp; Facials</a><a href="#">Health &amp; Body</a></div>
+      <div><h4>The Journal</h4><label for="em" style="font-size:12px">Email address</label><input id="em" class="inp" type="email"><a class="btn btn-outline-dark" href="#" style="display:inline-flex">Subscribe</a></div>
+    </div>
+    <div class="legal"><span>Medical services provided under the supervision of a licensed physician.</span><span>Privacy · HIPAA · Accessibility</span></div>
+  </div>
+</footer>
+
+<div class="sticky"><a href="#">Call</a><a href="#">Book now</a></div>
+</body>
+</html>
